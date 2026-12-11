@@ -1,0 +1,13 @@
+\section{Background}
+\label{sec:background}
+
+Cryptographic hash functions are foundational primitives for integrity
+verification, content addressing, and audit logging in security systems.
+SHA-256, standardized in FIPS~180-4~\cite{nist2015sha}, is widely deployed and
+benefits from hardware acceleration on modern CPUs. BLAKE2b~\cite{aumasson2013blake2,saarinen2015rfc7693}
+was designed for high software throughput on 64-bit platforms without sacrificing
+cryptographic strength.
+
+Comparing both primitives in Python's standard \texttt{hashlib} module provides
+a fast, deterministic workload for validating an end-to-end measurement and
+reporting pipeline.

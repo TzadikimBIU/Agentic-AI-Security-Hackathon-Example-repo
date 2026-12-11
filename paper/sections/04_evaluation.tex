@@ -1,0 +1,34 @@
+\section{Evaluation}
+\label{sec:eval}
+
+We evaluate streaming SHA-256 and BLAKE2b across \metricNumSizes{} payload sizes
+ranging up to \metricMaxSizeMB{}, taking the median over \metricTrials{} timed
+trials per configuration after warm-up runs.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{generated/throughput.pdf}
+  \caption{Hashing throughput (MiB/s) across input payload sizes for chunked
+  SHA-256 and BLAKE2b-256, auto-generated from \texttt{experiments/data/results.csv}.}
+  \label{fig:throughput}
+\end{figure}
+
+As shown in Figure~\ref{fig:throughput} and Table~\ref{tab:summary}, SHA-256
+reaches a peak throughput of \metricShaPeakThroughput{}, while BLAKE2b reaches
+\metricBlakePeakThroughput{} (a relative peak ratio of \metricBlakeOverShaRatio{}).
+At the largest payload size of \metricMaxSizeMB{}, median latency is
+\metricShaMaxLatency{} for SHA-256 and \metricBlakeMaxLatency{} for BLAKE2b.
+
+\begin{table}[t]
+  \centering
+  \caption{Summary metrics imported directly from \texttt{paper/generated/metrics.tex}.}
+  \label{tab:summary}
+  \begin{tabular}{lcc}
+    \toprule
+    \textbf{Algorithm} & \textbf{Peak Throughput} & \textbf{Latency (\metricMaxSizeMB{})} \\
+    \midrule
+    SHA-256     & \metricShaPeakThroughput{}   & \metricShaMaxLatency{} \\
+    BLAKE2b-256 & \metricBlakePeakThroughput{} & \metricBlakeMaxLatency{} \\
+    \bottomrule
+  \end{tabular}
+\end{table}

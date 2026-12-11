@@ -1,0 +1,19 @@
+#cloud-config
+users:
+  - name: dev
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    groups: sudo,docker
+    shell: /bin/bash
+    ssh_authorized_keys:
+      - <INSERT_USER_SSH_PUBLIC_KEY>
+
+package_update: true
+packages:
+  - git
+  - build-essential
+  - curl
+  - tmux
+  - ripgrep
+  - python3-pip
+  - texlive-latex-recommended
+  - latexmk

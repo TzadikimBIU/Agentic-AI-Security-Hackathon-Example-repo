@@ -1,0 +1,39 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[margin=0.85in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+% Auto-generated numeric benchmark macros (never edit manually; run `just analyze`)
+\input{generated/metrics.tex}
+
+\title{Reproducible Experiment-to-Paper Pipelines for Rapid Security Prototyping}
+\author{Hackathon Starter Team \\ \texttt{hackathon-starter-example}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Rapid hackathon prototypes often suffer from drift between experimental code,
+plotted figures, and numbers reported in technical write-ups. We present
+\texttt{hackathon-starter-example}, a minimal monorepo template that couples a
+Python (\texttt{uv}) benchmark harness directly to a modular \LaTeX{} paper via
+auto-generated metric macros and vector plots. Using a streaming cryptographic
+hashing benchmark comparing SHA-256 and BLAKE2b across \metricNumSizes{} payload
+sizes up to \metricMaxSizeMB{}, we demonstrate how every quantitative claim in
+the paper stays synchronized with the latest benchmark run.
+\end{abstract}
+
+\input{sections/01_introduction}
+\input{sections/02_background}
+\input{sections/03_design}
+\input{sections/04_evaluation}
+\input{sections/05_conclusion}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,21 @@
+\section{Introduction}
+\label{sec:intro}
+
+During time-constrained hackathons and systems research sprints, teams iterate
+rapidly on prototype code while simultaneously drafting a technical report.
+Manually copying benchmark numbers into \LaTeX{} prose is error-prone and
+routinely produces stale tables or inconsistent figures.
+
+This starter repository demonstrates a lightweight, reproducible workflow:
+\begin{enumerate}
+  \item Prototype code in \texttt{src/} is verified with automated unit tests.
+  \item Reproducible workloads in \texttt{experiments/scenarios/} emit raw CSV data.
+  \item Analysis scripts in \texttt{experiments/analysis/} generate vector plots
+        and \LaTeX{} \verb|\newcommand| macros in \texttt{paper/generated/}.
+  \item Modular \LaTeX{} sections consume those macros exclusively, ensuring
+        zero manual transcription.
+\end{enumerate}
+
+As a concrete demonstration, we benchmark streaming SHA-256~\cite{nist2015sha}
+and BLAKE2b~\cite{aumasson2013blake2} implementations across \metricNumSizes{}
+payload sizes up to \metricMaxSizeMB{}.

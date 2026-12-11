@@ -1,0 +1,22 @@
+\section{System Design}
+\label{sec:design}
+
+The repository is organized as a single monorepo orchestrated by \texttt{just}
+and \texttt{uv}. Figure~\ref{fig:throughput} and all quantitative claims in
+Section~\ref{sec:eval} are produced automatically by running \texttt{just bench}
+followed by \texttt{just analyze}.
+
+\paragraph{Prototype Module.}
+\texttt{src/demo\_algo.py} implements deterministic payload generation and
+chunked streaming wrappers (\texttt{hash\_sha256} and \texttt{hash\_blake2b})
+that operate over \texttt{memoryview} slices to avoid unnecessary copies.
+
+\paragraph{Artifact Isolation.}
+All auto-generated figures and metric macros are written exclusively under
+\texttt{paper/generated/}. Project guidelines in \texttt{AGENTS.md} prohibit
+manual edits to this directory so that \texttt{just all} remains idempotent.
+
+\paragraph{Optional Linux VM.}
+For workloads requiring Linux kernel features (e.g., eBPF, namespaces, or
+Landlock), the \texttt{vm/} directory provides cross-platform QEMU launch
+scripts and \texttt{cloud-init} provisioning for Ubuntu~24.04~LTS.

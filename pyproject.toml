@@ -1,0 +1,42 @@
+[project]
+name = "hackathon-starter-example"
+version = "0.1.0"
+description = "Reproducible hackathon starter monorepo for Agentic AI Security Hackathon 2026 with Python benchmarks, LaTeX paper pipeline, QEMU VM scripts, and Antigravity skills."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+dependencies = [
+    "matplotlib>=3.9.0",
+]
+
+# Opt-in track extras (strictly Apache-2.0 / MIT / BSD licensed)
+# Install with: uv sync --extra redteam | --extra lineage | --extra policy
+[project.optional-dependencies]
+redteam = [
+    "httpx>=0.27.0",       # BSD-3-Clause
+    "mitmproxy>=11.0.0",   # MIT
+    "garak>=0.9.0",        # Apache-2.0
+]
+lineage = [
+    "opentelemetry-api>=1.27.0",   # Apache-2.0
+    "opentelemetry-sdk>=1.27.0",   # Apache-2.0
+    "fastmcp>=2.0.0",              # Apache-2.0
+    "presidio-analyzer>=2.2.0",    # MIT
+]
+policy = [
+    "z3-solver>=4.13.0",   # MIT
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.6.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
